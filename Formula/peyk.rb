@@ -1,27 +1,27 @@
 class Peyk < Formula
   desc "Small recursive-only DNS resolver"
   homepage "https://github.com/mhmtkcn/peyk-dns"
-  version "0.5.0"
+  version "0.7.0"
   license "BSD-3-Clause"
 
   on_macos do
     on_arm do
       url "https://github.com/mhmtkcn/peyk-dns/releases/download/v#{version}/peyk_#{version}_darwin_arm64.tar.gz"
-      sha256 "fcdbca4e58cf99e933158b3b1097f7e5d7062cc58f6254dc90889c02cc6d4576"
+      sha256 "5fde059e692b5ffc42688a6521b1a9ece27937f06dd93c433181881854231c87"
     end
     on_intel do
       url "https://github.com/mhmtkcn/peyk-dns/releases/download/v#{version}/peyk_#{version}_darwin_amd64.tar.gz"
-      sha256 "6d5f50b37b6cfa0fd803867509f7db741039bd51d243e100afa37e2dffc032d1"
+      sha256 "adc9b65a7d93f1d8440ebce7dcc18ed5734b4c96933da1832ef90e38fa911a45"
     end
   end
   on_linux do
     on_arm do
       url "https://github.com/mhmtkcn/peyk-dns/releases/download/v#{version}/peyk_#{version}_linux_arm64.tar.gz"
-      sha256 "5ebb7682c9870ba00bae26dbd687794ba6c53d53ea58769946b802195b5967c2"
+      sha256 "7d1dc905e57728a2e0cb2ce9feb8d866a9d38183eeb4e33f07be3d6c3d4fa18b"
     end
     on_intel do
       url "https://github.com/mhmtkcn/peyk-dns/releases/download/v#{version}/peyk_#{version}_linux_amd64.tar.gz"
-      sha256 "05471f56dd739a3e32b6050ec2f9f15ce0da5b564d8115f9a65d0b03fed79ed3"
+      sha256 "52609a588a625a30fa1dd7e7f74325084ce7c2362eede2c64366547e23cbc398"
     end
   end
 

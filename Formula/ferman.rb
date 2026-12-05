@@ -1,27 +1,27 @@
 class Ferman < Formula
   desc "Small authoritative-only DNS server"
   homepage "https://github.com/mhmtkcn/ferman-dns"
-  version "0.6.0"
+  version "0.8.0"
   license "BSD-3-Clause"
 
   on_macos do
     on_arm do
       url "https://github.com/mhmtkcn/ferman-dns/releases/download/v#{version}/ferman_#{version}_darwin_arm64.tar.gz"
-      sha256 "e8af66803df81d48a0bea089c1d3237fb818d5bda15e0d277d15f627e7f599fd"
+      sha256 "92fa0926cc36decad189f3324d21275c6c89e46e29a1ae434b48911943f0ca59"
     end
     on_intel do
       url "https://github.com/mhmtkcn/ferman-dns/releases/download/v#{version}/ferman_#{version}_darwin_amd64.tar.gz"
-      sha256 "e2d435dac0f3ed03ab880cbcb81c365869af6ba4b2171ab400543e11f3a91adf"
+      sha256 "c7f50c5b82bf57dba759dbd771ed000b45fce68e582376ddb801d5ce279c3c3c"
     end
   end
   on_linux do
     on_arm do
       url "https://github.com/mhmtkcn/ferman-dns/releases/download/v#{version}/ferman_#{version}_linux_arm64.tar.gz"
-      sha256 "2db01cda7e5ac4bb5d95a68e2965fe905adca364f269dd7a14cb11538dade7ea"
+      sha256 "5a9e4cf427ddeafdd971264f11a99f14a8c06c935218c4eac6ec069df0486bbc"
     end
     on_intel do
       url "https://github.com/mhmtkcn/ferman-dns/releases/download/v#{version}/ferman_#{version}_linux_amd64.tar.gz"
-      sha256 "0633850cc3eb1980c461f01b3e1995690ba631120d035c933ea919e04fface52"
+      sha256 "5ffa070a278971ae6c55030beb59b4e2586422e0b7c60e4e7b07c02232e9cf8f"
     end
   end
 
