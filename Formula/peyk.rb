@@ -1,33 +1,34 @@
 class Peyk < Formula
   desc "Small recursive-only DNS resolver"
   homepage "https://github.com/mhmtkcn/peyk-dns"
-  version "0.1.0"
+  version "0.4.1"
   license "BSD-3-Clause"
 
   on_macos do
     on_arm do
       url "https://github.com/mhmtkcn/peyk-dns/releases/download/v#{version}/peyk_#{version}_darwin_arm64.tar.gz"
-      sha256 "cd61e475cc41e0472c93c4c17ded09f9a530bb66aff67ce6e986995c5a471fa4"
+      sha256 "2067b5bcbd361b68f9c466a8e5b0f198c897b2507f25b63be162df74278bb244"
     end
     on_intel do
       url "https://github.com/mhmtkcn/peyk-dns/releases/download/v#{version}/peyk_#{version}_darwin_amd64.tar.gz"
-      sha256 "80ff99c8d1c21640f6cdf18884d428d9493727afb2b404cf6ab638bf252dea28"
+      sha256 "b66fa69b62153f7cbd98789619fa02700dbb9b95693da2a6b9bb288aab9e7f9e"
     end
   end
   on_linux do
     on_arm do
       url "https://github.com/mhmtkcn/peyk-dns/releases/download/v#{version}/peyk_#{version}_linux_arm64.tar.gz"
-      sha256 "b8c395bdab0a26f9bde90bfcdafb463e031a19a87f93fb2db73f994b01c7c044"
+      sha256 "b1128a50c425c092b61577f9f3c33ae1ffa325e19ef5f5e8be58b63b54107a2f"
     end
     on_intel do
       url "https://github.com/mhmtkcn/peyk-dns/releases/download/v#{version}/peyk_#{version}_linux_amd64.tar.gz"
-      sha256 "2764863b74ddc91833e47feee5a1cbb708f57c5c469387be977be3c879b85219"
+      sha256 "7d098e78a4512234cbce417ad08e78a62d5d94ebb37ff6a72d8d8ce93eb814d0"
     end
   end
 
   def install
     bin.install "peyk"
     man8.install "man/peyk.8"
+    pkgshare.install "peyk.conf"
   end
 
   test do
