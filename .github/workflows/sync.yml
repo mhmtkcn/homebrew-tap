@@ -1,0 +1,52 @@
+name: synchronize releases
+
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: tap-release-sync
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/sync_formulas.py
+      - name: Propose formula updates
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- Formula; then
+            echo "No formula updates."
+            exit 0
+          fi
+          open=$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/formula-updates-"))] | length')
+          if [ "$open" -gt 0 ]; then
+            echo "An update pull request is already open. Review it first."
+            exit 0
+          fi
+          branch="automation/formula-updates-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula
+          git commit -m "chore: synchronize published release formulas"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Update Homebrew formulas to published releases" \
+            --body "Updates stable versions and SHA-256 digests from the fixed upstream repositories. Review package validation before merging."

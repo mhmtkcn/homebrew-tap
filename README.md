@@ -23,6 +23,47 @@ manager. On Linux servers the `.deb` and `.rpm` packages on each project's
 releases page are usually the better fit: they include a hardened systemd
 unit.
 
+## Release synchronization and validation
+
+The synchronization workflow checks the four upstream repositories daily
+at 08:17 UTC, or on demand through Actions → synchronize releases.
+It proposes updates as pull requests; it never pushes to `main`.
+
+The updater reads published stable releases and their SHA-256 asset
+digests from the GitHub Releases API. It rejects downgrades, missing
+platform assets, unexpected URLs and digest changes without a version
+change. No formula files are edited until all four releases have been
+validated.
+
+Run locally from the tap checkout:
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/sync_formulas.py
+```
+
+The validation workflow installs and runs each applicable formula's
+version test on hosted Linux and macOS runners. The formula SHA-256
+checksums verify the bytes Homebrew downloads. All supported platform
+digests are checked during synchronization; execution testing covers
+the available runner architectures. Release provenance verification is
+a separate assurance step.
+
+Automatic PR creation requires the repository setting allowing GitHub
+Actions to create pull requests. Workflows triggered by an automation
+token may require approval before the package validation jobs run.
+Review those results before merging; no personal access token is needed.
+If an update PR is already open, synchronization leaves it intact.
+
+## Standards context
+
+This tap is packaging metadata, not an IETF protocol implementation.
+Download transport is based on HTTP semantics
+([RFC 9110](https://www.rfc-editor.org/info/rfc9110)); SHA-256 is described
+in [RFC 6234](https://www.rfc-editor.org/info/rfc6234). The network
+protocol standards for each application are documented in its own
+repository.
+
 ## License
 
 The formulas are BSD 3-Clause, like the software they install.
