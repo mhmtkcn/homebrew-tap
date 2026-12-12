@@ -1,7 +1,7 @@
 class Sancak < Formula
   desc "Small announce-only BGP speaker for anycast services"
   homepage "https://github.com/mhmtkcn/sancak"
-  version "1.3.0"
+  version "1.3.1"
   license "BSD-3-Clause"
 
   depends_on :linux
@@ -9,11 +9,11 @@ class Sancak < Formula
   on_linux do
     on_arm do
       url "https://github.com/mhmtkcn/sancak/releases/download/v#{version}/sancak_#{version}_linux_arm64.tar.gz"
-      sha256 "85026f13cbc741ef3010580455a220bef311dc7163e1db7ff4dfcac41aea0ac6"
+      sha256 "4215ff840666a2e5bd3fa507628e3d33ec93890ad8448ffe42cee52db741387b"
     end
     on_intel do
       url "https://github.com/mhmtkcn/sancak/releases/download/v#{version}/sancak_#{version}_linux_amd64.tar.gz"
-      sha256 "de04f675bfddcaced186b3803b0d35f199bbfa4da541fe205f178eec097d0eac"
+      sha256 "7ca26ef864bcf6f743f4905a0980a4361b84d5bcd3965e24608a0a44be868911"
     end
   end
 

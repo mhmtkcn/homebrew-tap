@@ -1,7 +1,7 @@
 class Zamantp < Formula
   desc "Small NTP server"
   homepage "https://github.com/mhmtkcn/zamantp"
-  version "0.4.0"
+  version "0.4.1"
   license "BSD-3-Clause"
 
   depends_on :linux
@@ -9,11 +9,11 @@ class Zamantp < Formula
   on_linux do
     on_arm do
       url "https://github.com/mhmtkcn/zamantp/releases/download/v#{version}/zamantp_#{version}_linux_arm64.tar.gz"
-      sha256 "a538f0241d5dff59941b53634a895f971399bd31bcf8c2a32e7c1f02df1259d2"
+      sha256 "1adc51a43c42785b5f6f153e6a347e51a3e72f0c8593de0cd07527f906c923d8"
     end
     on_intel do
       url "https://github.com/mhmtkcn/zamantp/releases/download/v#{version}/zamantp_#{version}_linux_amd64.tar.gz"
-      sha256 "8532c7b514245d7be65991628ae496c1fe62ac30357486692bf70e54c0d30bc4"
+      sha256 "7b56c9e9fd9b929cd2e374beac4d883b822b23377ed05bcda8b5d586965a2188"
     end
   end
 
