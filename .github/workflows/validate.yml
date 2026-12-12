@@ -1,0 +1,44 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  formulas:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+      - name: Install and test release packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v brew >/dev/null; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          brew tap mhmtkcn/tap "$GITHUB_WORKSPACE"
+          formulas=(ferman peyk)
+          if [ "$(uname -s)" = Linux ]; then
+            formulas+=(sancak zamantp)
+          fi
+          for name in "${formulas[@]}"; do
+            formula="mhmtkcn/tap/$name"
+            brew install "$formula"
+            brew test "$formula"
+          done
