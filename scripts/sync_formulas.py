@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 
 OWNER = "mhmtkcn"
 FORMULAS = {
+    "hekim": ("hekim", ("linux-arm64", "linux-amd64")),
     "ferman": ("ferman-dns", ("darwin_arm64", "darwin_amd64", "linux_arm64", "linux_amd64")),
     "peyk": ("peyk-dns", ("darwin_arm64", "darwin_amd64", "linux_arm64", "linux_amd64")),
     "sancak": ("sancak", ("linux_arm64", "linux_amd64")),
@@ -56,7 +57,14 @@ def update_formula(name, text, release):
 
     updated = text
     for platform in platforms:
-        filename = f"{name}_{new}_{platform}.tar.gz"
+        if name == "hekim":
+            filename = f"hekim-{platform}"
+            template = filename
+            options = ", using: :nounzip"
+        else:
+            filename = f"{name}_{new}_{platform}.tar.gz"
+            template = f"{name}_#{{version}}_{platform}.tar.gz"
+            options = ""
         assets = [a for a in release.get("assets", []) if a.get("name") == filename]
         if len(assets) != 1:
             raise ValueError(f"{name}: expected exactly one asset {filename}")
@@ -68,8 +76,8 @@ def update_formula(name, text, release):
         if not digest:
             raise ValueError(f"{name}: missing or invalid SHA-256 digest for {filename}")
 
-        template = f'https://github.com/{OWNER}/{repo}/releases/download/v#{{version}}/{name}_#{{version}}_{platform}.tar.gz'
-        pattern = re.compile(r'(^\s+url "' + re.escape(template) + r'"\n\s+sha256 ")([0-9a-f]{64})(")$', re.MULTILINE)
+        template = f'https://github.com/{OWNER}/{repo}/releases/download/v#{{version}}/{template}'
+        pattern = re.compile(r'(^\s+url "' + re.escape(template + '"' + options) + r'\n\s+sha256 ")([0-9a-f]{64})(")$', re.MULTILINE)
         matches = list(pattern.finditer(updated))
         if len(matches) != 1:
             raise ValueError(f"{name}: expected exactly one formula asset for {platform}")

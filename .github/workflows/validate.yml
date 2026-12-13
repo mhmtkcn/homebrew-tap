@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s tests -v
-      - name: Install and test release packages
+      - name: Install and test packages
         shell: bash
         run: |
           set -euo pipefail
@@ -33,9 +33,9 @@ jobs:
             eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           fi
           brew tap mhmtkcn/tap "$GITHUB_WORKSPACE"
-          formulas=(ferman peyk)
+          formulas=(ferman peyk derbent pq menzil)
           if [ "$(uname -s)" = Linux ]; then
-            formulas+=(sancak zamantp)
+            formulas+=(sancak zamantp hekim kalkan nabiz)
           fi
           for name in "${formulas[@]}"; do
             formula="mhmtkcn/tap/$name"
