@@ -11,13 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def fixture(name, version, digest="a" * 64):
     repo, platforms = FORMULAS[name]
+    filenames = [f"hekim-{platform}" if name == "hekim" else f"{name}_{version}_{platform}.tar.gz"
+                 for platform in platforms]
     return {"tag_name": "v" + version, "draft": False, "prerelease": False,
             "assets": [
-                {"name": f"{name}_{version}_{platform}.tar.gz",
+                {"name": filename,
                  "browser_download_url":
-                     f"https://github.com/mhmtkcn/{repo}/releases/download/v{version}/{name}_{version}_{platform}.tar.gz",
+                     f"https://github.com/mhmtkcn/{repo}/releases/download/v{version}/{filename}",
                  "digest": "sha256:" + digest}
-                for platform in platforms]}
+                for filename in filenames]}
 
 
 class FormulaUpdateTest(unittest.TestCase):

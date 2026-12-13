@@ -1,6 +1,6 @@
 # mhmtkcn/homebrew-tap
 
-Homebrew formulas for Mehmet Akcin's small network servers.
+Homebrew formulas for Mehmet Akcin's network and system tools.
 
 | Formula | What it is | Platforms |
 |---|---|---|
@@ -8,6 +8,12 @@ Homebrew formulas for Mehmet Akcin's small network servers.
 | [`peyk`](https://github.com/mhmtkcn/peyk-dns) | Peyk DNS, a recursive-only DNS resolver | macOS, Linux |
 | [`zamantp`](https://github.com/mhmtkcn/zamantp) | Zamantp, an NTP server | Linux |
 | [`sancak`](https://github.com/mhmtkcn/sancak) | Sancak, an announce-only BGP speaker for anycast | Linux |
+| [`derbent`](https://github.com/mhmtkcn/derbent) | BGP routing diagnostics web server | macOS, Linux |
+| [`pq`](https://github.com/mhmtkcn/pq) | Post-quantum readiness CLI and web server | macOS, Linux |
+| [`menzil`](https://github.com/mhmtkcn/menzil) | Visual traceroute server and map | macOS, Linux |
+| [`hekim`](https://github.com/mhmtkcn/hekim) | Linux security update reporting | Linux |
+| [`kalkan`](https://github.com/mhmtkcn/kalkan) | Host configuration audit and hardening | Linux |
+| [`nabiz`](https://github.com/mhmtkcn/nabiz) | Linux health watchdog | Linux |
 
 > **Before production use.** Use these formulas and the software they
 > install at your own risk. We recommend testing each release in a staging
@@ -20,8 +26,24 @@ Homebrew formulas for Mehmet Akcin's small network servers.
     brew install mhmtkcn/tap/peyk
     brew install mhmtkcn/tap/zamantp
     brew install mhmtkcn/tap/sancak
+    brew install mhmtkcn/tap/derbent
+    brew install mhmtkcn/tap/pq
+    brew install mhmtkcn/tap/menzil
+    brew install mhmtkcn/tap/hekim
+    brew install mhmtkcn/tap/kalkan
+    brew install mhmtkcn/tap/nabiz
 
-Each formula installs the release binary and its man page. The DNS and NTP
+Choose the formula for your platform. Installation does not start services
+or enable remediation. Read each project's documentation before deployment.
+
+- Derbent listens on `127.0.0.1:8080` by default. Use `pq version` to check PQ.
+- Menzil runs the API on `127.0.0.1:8090` and downloads geolocation data on
+  first start. Serve the files in `$(brew --prefix)/share/menzil/web` using
+  the adjacent nginx example as a guide. Check `brew info mtr` for permissions.
+- Hekim, Kalkan and Nabiz install command-line tools only. Nabiz includes
+  a sample configuration under `$(brew --prefix)/share/nabiz`.
+
+The DNS and NTP
 servers listen on privileged ports (53 and 123), and Sancak needs
 CAP_NET_ADMIN for default routes, so run them with `sudo` or from a service
 manager. On Linux servers the `.deb` and `.rpm` packages on each project's
@@ -30,15 +52,21 @@ unit.
 
 ## Release synchronization and validation
 
-The synchronization workflow checks the four upstream repositories daily
+The synchronization workflow checks Ferman, Peyk, Sancak, Zamantp and Hekim daily
 at 08:17 UTC, or on demand through Actions → synchronize releases.
 It proposes updates as pull requests; it never pushes to `main`.
 
 The updater reads published stable releases and their SHA-256 asset
 digests from the GitHub Releases API. It rejects downgrades, missing
 platform assets, unexpected URLs and digest changes without a version
-change. No formula files are edited until all four releases have been
+change. No formula files are edited until all five releases have been
 validated.
+
+Menzil uses a manually pinned release archive. Derbent, PQ, Kalkan and
+Nabiz build from specific upstream commits. Their snapshot versions include
+the commit date and can differ from the version printed by the program.
+To update these five formulas, review the new tag or commit, update the
+archive URL and SHA-256, adjust version metadata and tests, then run validation.
 
 Run locally from the tap checkout:
 
@@ -48,7 +76,7 @@ python3 scripts/sync_formulas.py
 ```
 
 The validation workflow installs and runs each applicable formula's
-version test on hosted Linux and macOS runners. The formula SHA-256
+smoke test on hosted Linux and macOS runners. The formula SHA-256
 checksums verify the bytes Homebrew downloads. All supported platform
 digests are checked during synchronization; execution testing covers
 the available runner architectures. Release provenance verification is
@@ -71,4 +99,4 @@ repository.
 
 ## License
 
-The formulas are BSD 3-Clause, like the software they install.
+The formulas are BSD 3-Clause. Each formula lists its upstream software license.
