@@ -9,7 +9,7 @@ class Menzil < Formula
   depends_on "python@3.14"
 
   def install
-    libexec.install "menzil.py", "geo.py", "mmdb.py", "cities.py", "cables.py"
+    libexec.install "menzil.py", "mmdb.py", "cities.py", "cables.py"
     pkgshare.install "web", "nginx.conf.example"
     (bin/"menzil").write <<~EOS
       #!/bin/sh
