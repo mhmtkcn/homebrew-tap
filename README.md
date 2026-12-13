@@ -9,6 +9,11 @@ Homebrew formulas for Mehmet Akcin's small network servers.
 | [`zamantp`](https://github.com/mhmtkcn/zamantp) | Zamantp, an NTP server | Linux |
 | [`sancak`](https://github.com/mhmtkcn/sancak) | Sancak, an announce-only BGP speaker for anycast | Linux |
 
+> **Before production use.** Use these formulas and the software they
+> install at your own risk. We recommend testing each release in a staging
+> environment that mirrors production. In particular, test installation,
+> upgrades and rollback for each formula you plan to use.
+
 ## Install
 
     brew install mhmtkcn/tap/ferman
