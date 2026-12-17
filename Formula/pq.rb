@@ -1,9 +1,9 @@
 class Pq < Formula
   desc "Check post-quantum readiness of web, mail and DNS services"
   homepage "https://github.com/mhmtkcn/pq"
-  url "https://github.com/mhmtkcn/pq/archive/cd4389021bcb79cc8d8aac132a8abf237685c4a3.tar.gz"
-  version "1.6.0-snapshot.20261213"
-  sha256 "912b924f4753585ab8c57810b5fcd96deabd2307b518046a661a95f0c8925ab2"
+  url "https://github.com/mhmtkcn/pq/archive/f008cff4cdc00e37bf5df140a6e64b5d5d61ebcb.tar.gz"
+  version "1.6.0-snapshot.20261214"
+  sha256 "de03ff23a2dc7b0b24a98b382199bcbefba36606f5854079cbe778baf09493eb"
   license "Apache-2.0"
 
   depends_on "go" => :build
