@@ -1,8 +1,10 @@
 class Menzil < Formula
   desc "Visual traceroute server and map interface"
   homepage "https://github.com/mhmtkcn/menzil"
-  url "https://github.com/mhmtkcn/menzil/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "f3a0784700cfff5f930cc80ef7d7e8e9643225e230a5bf0fe38fc58effaf7895"
+  url "https://github.com/mhmtkcn/menzil/archive/f08906550f229a612e543fa55aeb825dd99b2b43.tar.gz"
+  version "1.3.0"
+  revision 1
+  sha256 "409eadb984df646d0b402d6aca0376e7fe869c6ed0dae5408cea61d2aee34f03"
   license "BSD-3-Clause"
 
   depends_on "mtr"
@@ -27,6 +29,7 @@ class Menzil < Formula
     <<~EOS
       Run menzil to start the API on 127.0.0.1:8090. First startup downloads geolocation data.
       Serve #{pkgshare}/web and proxy the API as shown in #{pkgshare}/nginx.conf.example.
+      Configure MENZIL_TRUSTED_PROXIES explicitly when using a reverse proxy.
       Follow the mtr caveats for packet permissions before running traces.
     EOS
   end

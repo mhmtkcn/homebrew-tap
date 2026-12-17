@@ -39,7 +39,8 @@ or enable remediation. Read each project's documentation before deployment.
 - Derbent listens on `127.0.0.1:8080` by default. Use `pq version` to check PQ.
 - Menzil runs the API on `127.0.0.1:8090` and downloads geolocation data on
   first start. Serve the files in `$(brew --prefix)/share/menzil/web` using
-  the adjacent nginx example as a guide. Check `brew info mtr` for permissions.
+  the adjacent nginx example as a guide. Set MENZIL_TRUSTED_PROXIES explicitly
+  for the reverse proxy. Check `brew info mtr` for permissions.
 - Hekim, Kalkan and Nabiz install command-line tools only. Nabiz includes
   a sample configuration under `$(brew --prefix)/share/nabiz`.
 
@@ -62,7 +63,7 @@ platform assets, unexpected URLs and digest changes without a version
 change. No formula files are edited until all five releases have been
 validated.
 
-Menzil uses a manually pinned release archive. Derbent, PQ, Kalkan and
+Menzil uses a manually pinned stable release archive or a security-patched maintenance commit. Derbent, PQ, Kalkan and
 Nabiz build from specific upstream commits. Their snapshot versions include
 the commit date and can differ from the version printed by the program.
 To update these five formulas, review the new tag or commit, update the
