@@ -101,3 +101,7 @@ repository.
 ## License
 
 The formulas are BSD 3-Clause. Each formula lists its upstream software license.
+
+## Project information
+
+Browse [Mehmet Akcin's open-source tools](https://mehmet.akcin.net/tools/) for project descriptions and documentation.
